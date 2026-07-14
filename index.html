@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JackCast pcz OBS lower third plugin</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main id="controlApp" class="app-shell">
+      <section class="topbar" aria-label="Plugin header">
+        <div>
+          <p class="eyebrow">OBS browser dock</p>
+          <h1>JackCast pcz OBS lower third plugin</h1>
+        </div>
+        <div class="status-row">
+          <span id="connectionStatus" class="pill">Ready</span>
+          <button id="openOutput" class="icon-button" type="button" title="Open OBS output view" aria-label="Open OBS output view">
+            <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <aside class="panel rail" aria-label="Scenes">
+          <button class="rail-button active" data-scene="lower" type="button">
+            <span class="rail-icon" aria-hidden="true">L3</span>
+            Lower third
+          </button>
+          <button class="rail-button" data-scene="bible" type="button">
+            <span class="rail-icon" aria-hidden="true">B</span>
+            Bible
+          </button>
+          <button class="rail-button" data-scene="message" type="button">
+            <span class="rail-icon" aria-hidden="true">M</span>
+            Message
+          </button>
+        </aside>
+
+        <section class="panel controls" aria-label="Operator controls">
+          <div class="tabs" role="tablist" aria-label="Scene editor">
+            <button class="tab active" id="tab-lower" data-tab="lower" type="button" role="tab" aria-selected="true">Lower third</button>
+            <button class="tab" id="tab-bible" data-tab="bible" type="button" role="tab" aria-selected="false">Bible verse</button>
+            <button class="tab" id="tab-message" data-tab="message" type="button" role="tab" aria-selected="false">Announcement</button>
+          </div>
+
+          <form class="editor active" data-editor="lower">
+            <label>
+              Name
+              <input id="lowerName" type="text" value="Pastor Daniel Mokoena" autocomplete="off" />
+            </label>
+            <label>
+              Role or note
+              <input id="lowerRole" type="text" value="Senior Pastor" autocomplete="off" />
+            </label>
+            <label>
+              Accent
+              <select id="lowerAccent">
+                <option value="gold">Warm gold</option>
+                <option value="blue">Deep blue</option>
+                <option value="green">Fresh green</option>
+                <option value="rose">Soft rose</option>
+              </select>
+            </label>
+            <label>
+              Layout
+              <select id="lowerLayout">
+                <option value="classic">Classic bar</option>
+                <option value="speaker">Speaker focus</option>
+                <option value="minimal">Minimal line</option>
+              </select>
+            </label>
+          </form>
+
+          <form class="editor" data-editor="bible">
+            <div class="inline-grid">
+              <label>
+                Reference
+                <input id="bibleReference" type="text" value="John 3:16" autocomplete="off" />
+              </label>
+              <label>
+                Version
+                <select id="bibleVersion"></select>
+              </label>
+            </div>
+            <div class="button-row">
+              <button id="fetchVerse" class="secondary" type="button">Fetch verse</button>
+              <button id="clearVerse" class="ghost" type="button">Clear text</button>
+            </div>
+            <label>
+              Verse text
+              <textarea id="bibleText" rows="6">For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.</textarea>
+            </label>
+            <label>
+              Footer
+              <input id="bibleFooter" type="text" value="John 3:16 · KJV" autocomplete="off" />
+            </label>
+            <p class="help-text">Public-domain versions can be fetched. For rights-protected translations, paste licensed text here.</p>
+          </form>
+
+          <form class="editor" data-editor="message">
+            <label>
+              Heading
+              <input id="messageTitle" type="text" value="Welcome to Sunday Service" autocomplete="off" />
+            </label>
+            <label>
+              Details
+              <textarea id="messageBody" rows="4">We are glad you are here. Please silence your phones and prepare your heart for worship.</textarea>
+            </label>
+            <label>
+              Tone
+              <select id="messageTone">
+                <option value="welcome">Welcome</option>
+                <option value="prayer">Prayer</option>
+                <option value="event">Event</option>
+                <option value="urgent">Important</option>
+              </select>
+            </label>
+          </form>
+
+          <div class="action-strip">
+            <button id="showButton" class="primary" type="button">Show on OBS</button>
+            <button id="hideButton" class="secondary" type="button">Hide</button>
+            <button id="savePreset" class="ghost" type="button">Save preset</button>
+          </div>
+        </section>
+
+        <section class="panel preview-panel" aria-label="Preview">
+          <div class="preview-toolbar">
+            <span>Live preview</span>
+            <span id="activeSceneLabel">Lower third</span>
+          </div>
+          <div class="preview-stage">
+            <div id="previewMount" class="obs-canvas is-visible"></div>
+          </div>
+          <div class="preset-row" id="presetRow"></div>
+        </section>
+      </section>
+    </main>
+
+    <main id="outputApp" class="output-shell" aria-label="OBS output">
+      <div id="outputMount" class="obs-canvas"></div>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
